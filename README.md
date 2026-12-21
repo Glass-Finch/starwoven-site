@@ -2,7 +2,11 @@
 
 > The architecture of intent.
 
-This application leverages multi-model consensus to explore the parallels between neural network convergence and the protocols of consciousness exploration.
+**Ask one question. Hear five answers. Watch them become one.**
+
+You bring a question you actually care about: someone you lost, someone you love, a decision, your purpose. Starwoven sends it to five separate oracles at once, each built by a different company and none able to see the others. A sixth reads all five and writes a single message back to you. Then it shows you everything: every source reading, and the coordinates that shaped them.
+
+It is a tool for reflection that hides nothing about how the answer was made. It began as an experiment built on the CIA's declassified Gateway Process report, asking what happens when independent minds are pointed at the same intention.
 
 ## The Premise
 
@@ -365,3 +369,13 @@ Co-Star's restraint. Underglow's premium feel. A hint of Borges.
 ## License
 
 MIT
+
+## Who makes this
+
+**Maki Lisk** (King Maki Lisk) is a software and data engineer who came up through Apprenti at Microsoft and went on to Northwestern Mutual. She is also an author, an artist, a mother of eight, and a write-in candidate for president. She designs and directs everything in this repository.
+
+**Glass Finch Development Studios** is her open-source studio. It builds privacy and safety tools for people who need them and gives them away under the MIT licence.
+
+**Cerebral Magic** is the company she founded in 2026. It is the home of her healing, coaching and creative work: [CerebralMagic.co](https://cerebralmagic.co).
+
+Everything she makes is in one place at [king-maki-lisk.vercel.app](https://king-maki-lisk.vercel.app).
