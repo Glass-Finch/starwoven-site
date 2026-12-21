@@ -157,8 +157,10 @@ KV_REST_API_TOKEN=
 
 - **Researchers.** The convergence of independent systems on the same answer is the most important and most under-studied thing here. If you can measure it, you are measuring the thesis.
 - **Prompt and evaluation people.** The review layer scores coherence across five providers. A sharper rubric makes every reading cleaner and the proof harder to argue with.
-- **Engineers.** Model IDs retire without warning. Health checks and graceful replacement keep the oracles honest and online.
+- **Engineers.** Model IDs retire without warning. Health checks and graceful replacement keep the oracles honest and online. Conventions are in [CODE-STYLE.md](CODE-STYLE.md).
 - **Writers and designers.** The app's own voice is strict and calm on purpose. Keep it that way. See [STYLE-GUIDE.md](STYLE-GUIDE.md).
+
+Before you open a pull request, read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Project structure (the short version)
 

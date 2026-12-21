@@ -2,7 +2,7 @@
 
 ## CRITICAL RULES
 
-**NEVER COMMIT WITHOUT EXPLICIT USER APPROVAL.** Always ask before committing any changes.
+**SHIP WITHOUT A PER-CHANGE PERMISSION GATE.** Branch, commit, push, open a PR, and merge. Do not stop to ask before each change — reverts and clean PR history are the safety net. Never push straight to `main`.
 
 **ASK FIRST RATHER THAN FIX LATER.** When in doubt about intent, approach, or scope, ask a clarifying question rather than making assumptions. It is always easier to ask than to undo.
 
@@ -212,9 +212,9 @@ Put throwaway scripts in `scripts/scratch/` — this directory is gitignored. Th
 ### Commit Process
 
 1. Stage specific files (avoid `git add -A` for large changes)
-2. Show diff to user for approval
-3. Create commit only after explicit user approval
-4. Do NOT push without explicit user approval
+2. Commit on a branch with a clear message
+3. Push and open a PR that references the issue
+4. Merge (squash); production deploys go out on merge, so run `npm run lint && npx tsc --noEmit && npm test && npm run build` first. No per-change permission gate — reverts are the safety net.
 
 ## Testing
 
