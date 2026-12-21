@@ -122,7 +122,7 @@ export async function POST(request: Request): Promise<NextResponse<ChannelRespon
           moderationTokens: moderationResult.tokenUsage,
           channelingTokens: [],
         })
-        saveCostTracking(modBreakdown).catch((err) =>
+        await saveCostTracking(modBreakdown).catch((err) =>
           console.error('Failed to save moderation cost:', err)
         )
       }
@@ -173,7 +173,7 @@ export async function POST(request: Request): Promise<NextResponse<ChannelRespon
           reviewTokens: reviewTokenUsage,
         })
 
-        saveReadingServerSide({
+        await saveReadingServerSide({
           session_id: sessionId,
           message_type: messageType,
           intention,
@@ -212,7 +212,7 @@ export async function POST(request: Request): Promise<NextResponse<ChannelRespon
       })
 
       // Save partial reading, then cost tracking with reading ID
-      saveReadingServerSide({
+      await saveReadingServerSide({
         session_id: sessionId,
         message_type: messageType,
         intention,
@@ -275,8 +275,8 @@ export async function POST(request: Request): Promise<NextResponse<ChannelRespon
       synthesisTokens: synthesisMetadata?.tokenUsage,
     })
 
-    // Save reading, then cost tracking with reading ID
-    saveReadingServerSide({
+    // Awaited: a serverless function can be frozen once the response is sent, which drops un-awaited writes
+    await saveReadingServerSide({
       session_id: sessionId,
       message_type: messageType,
       intention,

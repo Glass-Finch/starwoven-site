@@ -44,7 +44,7 @@ The conceptual basis draws on remote viewing protocols, where multiple independe
 |--------|----------|-------|-----------|
 | Iris | OpenAI | GPT-4.1 | The Oracle |
 | Luna | Anthropic | Claude Sonnet 4.5 | The Muse |
-| Echo | Google | Gemini 3 Pro | The Mirror |
+| Echo | Google | Gemini 3.1 Pro | The Mirror |
 | Shade | DeepSeek | DeepSeek Reasoner | The Deep |
 | Nova | xAI | Grok 4.1 Fast Reasoning | The Wild |
 

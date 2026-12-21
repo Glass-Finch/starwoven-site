@@ -35,7 +35,7 @@ export const ORACLE_INFO: Record<
     color: '#d97706',
     shortModel: 'Claude Sonnet',
   },
-  'gemini-3-pro-preview': {
+  'gemini-3.1-pro-preview': {
     name: 'Echo',
     archetype: 'The Mirror',
     color: '#4285f4',
@@ -76,13 +76,13 @@ const PROVIDER_CONFIGS: ProviderConfig[] = [
     modelId: 'claude-sonnet-4-5',
   },
   {
-    model: 'gemini-3-pro-preview',
-    oracle: ORACLE_INFO['gemini-3-pro-preview'].name,
-    archetype: ORACLE_INFO['gemini-3-pro-preview'].archetype,
+    model: 'gemini-3.1-pro-preview',
+    oracle: ORACLE_INFO['gemini-3.1-pro-preview'].name,
+    archetype: ORACLE_INFO['gemini-3.1-pro-preview'].archetype,
     apiKey: process.env.GOOGLE_API_KEY,
     endpoint:
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-preview:generateContent',
-    modelId: 'gemini-3-pro-preview',
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent',
+    modelId: 'gemini-3.1-pro-preview',
   },
   {
     model: 'deepseek-reasoner',
@@ -302,7 +302,7 @@ async function callChannelingModel(config: ProviderConfig, prompt: string): Prom
         prompt,
         controller.signal
       )
-    } else if (config.model === 'gemini-3-pro-preview') {
+    } else if (config.model === 'gemini-3.1-pro-preview') {
       result = await callGoogleAI(config.endpoint, config.apiKey, prompt, controller.signal)
     } else {
       result = await callOpenAICompatible(

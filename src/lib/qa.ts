@@ -40,7 +40,7 @@ const ORACLE_ERROR_MESSAGES: Record<AIModel, { refusal: string; timeout: string 
     refusal: 'Luna offered nothing.',
     timeout: 'Luna drifted elsewhere.',
   },
-  'gemini-3-pro-preview': {
+  'gemini-3.1-pro-preview': {
     refusal: 'Echo returned silence.',
     timeout: 'Echo went quiet.',
   },

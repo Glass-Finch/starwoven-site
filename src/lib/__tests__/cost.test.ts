@@ -17,7 +17,7 @@ describe('logReadingCost', () => {
       channelingTokens: [
         { model: 'gpt-4.1' as AIModel, tokenUsage: mockTokenUsage(1500, 800) },
         { model: 'claude-sonnet-4.5' as AIModel, tokenUsage: mockTokenUsage(1500, 800) },
-        { model: 'gemini-3-pro-preview' as AIModel, tokenUsage: mockTokenUsage(1500, 800) },
+        { model: 'gemini-3.1-pro-preview' as AIModel, tokenUsage: mockTokenUsage(1500, 800) },
         { model: 'deepseek-reasoner' as AIModel, tokenUsage: mockTokenUsage(1500, 800) },
         { model: 'grok-4-1-fast-reasoning' as AIModel, tokenUsage: mockTokenUsage(1500, 800) },
       ],

@@ -323,7 +323,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs on push to main/dev and PRs:
 | ------------- | --------- | ----------------------- | ---------------------- |
 | **Iris**      | OpenAI    | gpt-4.1                 | The Oracle             |
 | **Luna**      | Anthropic | claude-sonnet-4.5       | The Muse               |
-| **Echo**      | Google    | gemini-3-pro-preview    | The Mirror             |
+| **Echo**      | Google    | gemini-3.1-pro-preview  | The Mirror             |
 | **Shade**     | DeepSeek  | deepseek-reasoner       | The Deep               |
 | **Nova**      | xAI       | grok-4-1-fast-reasoning | The Wild               |
 | **Sunweaver** | Anthropic | claude-opus-4.6         | The Weaver (synthesis) |
@@ -336,7 +336,7 @@ When choosing models for new features or scripts, use the latest available versi
 | --------- | ------------------------- | -------------------------------------------------------------------------------------------------------- |
 | OpenAI    | `gpt-4.1`                 | Use for general tasks                                                                                    |
 | Anthropic | `claude-opus-4.6`         | Most capable; use `claude-sonnet-4.5` for cost-sensitive tasks, `claude-haiku-4.5` for lightweight tasks |
-| Google    | `gemini-3-pro-preview`    | Used consistently as internal key and API model ID                                                       |
+| Google    | `gemini-3.1-pro-preview`  | Used consistently as internal key and API model ID                                                       |
 | DeepSeek  | `deepseek-reasoner`       | Reasoning model                                                                                          |
 | xAI       | `grok-4-1-fast-reasoning` | Fast reasoning variant                                                                                   |
 
@@ -353,7 +353,7 @@ When choosing models for new features or scripts, use the latest available versi
 
 ## Copy Generation
 
-**All user-facing copy is written by Gemini 3 Pro Preview, not Claude.** Claude builds scaffolding, components, and API calls. Gemini writes the words users read.
+**All user-facing copy is written by Gemini 3.1 Pro Preview, not Claude.** Claude builds scaffolding, components, and API calls. Gemini writes the words users read.
 
 **Claude must never direct Gemini's creative output.** The Gemini prompt should include project context (voice guide, what the app does, audience) and the user's specs (their direction, their preferences). Claude must not inject its own editorial opinions, tell Gemini what content to keep, suggest phrasing, or steer the creative direction. Pass through the user's intent, not your own.
 
@@ -361,11 +361,11 @@ Workflow:
 
 1. Prepare context: relevant sections of README, USER-STORIES.md, existing pages, voice guide
 2. Write a Gemini API call script (e.g., `scripts/generate-*-copy.ts`) with the user's direction and project context
-3. Call `gemini-3-pro-preview` via the Google Generative AI API
+3. Call `gemini-3.1-pro-preview` via the Google Generative AI API
 4. Apply the Gemini output to the page, fixing only mechanical issues (banned words, formatting)
 5. Delete the temp script after use
 
-The API key is `GOOGLE_API_KEY` in `.env`. Endpoint: `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-preview:generateContent`
+The API key is `GOOGLE_API_KEY` in `.env`. Endpoint: `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent`
 
 ## Voice & Tone
 
@@ -419,7 +419,7 @@ Token usage is captured from all providers and logged as structured JSON via `co
 1. **Reading metadata** — `cost` field in the readings table `metadata` JSONB column
 2. **Dedicated `cost_tracking` table** — per-stage token counts, per-model breakdown, total cost (see `supabase/migrations/003_cost_tracking.sql`)
 
-Both writes are fire-and-forget from the API route. See `docs/COSTS.md` for pricing and projections.
+Both writes are awaited in the API route before the response is returned, so the serverless function cannot be frozen mid-write. See `docs/COSTS.md` for pricing and projections.
 
 ## Infrastructure
 

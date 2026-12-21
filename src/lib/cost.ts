@@ -14,7 +14,7 @@ const PRICING: Record<string, { input: number; output: number }> = {
   // Channeling oracles
   'gpt-4.1': { input: 2.0, output: 8.0 },
   'claude-sonnet-4.5': { input: 3.0, output: 15.0 },
-  'gemini-3-pro-preview': { input: 2.0, output: 12.0 },
+  'gemini-3.1-pro-preview': { input: 2.0, output: 12.0 },
   'deepseek-reasoner': { input: 0.28, output: 0.42 },
   'grok-4-1-fast-reasoning': { input: 0.2, output: 0.5 },
   // Moderation (Haiku 4.5)

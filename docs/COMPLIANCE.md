@@ -39,7 +39,7 @@ Starwoven sends user intentions through 5 commercial AI APIs and presents respon
 - **Data training:** Commercial API data NOT used for training
 - **Status:** Compliant
 
-### Google (Gemini 3 Pro Preview — Echo)
+### Google (Gemini 3.1 Pro Preview — Echo)
 
 - **Terms reviewed:** Generative AI Terms, API Terms of Service, Usage Policies
 - **Entertainment use:** Permitted and encouraged

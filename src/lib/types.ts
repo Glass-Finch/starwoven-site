@@ -98,7 +98,7 @@ export interface TokenUsage {
 export type AIModel =
   | 'gpt-4.1'
   | 'claude-sonnet-4.5'
-  | 'gemini-3-pro-preview'
+  | 'gemini-3.1-pro-preview'
   | 'deepseek-reasoner'
   | 'grok-4-1-fast-reasoning'
 

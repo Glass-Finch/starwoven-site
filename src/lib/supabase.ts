@@ -109,7 +109,7 @@ export async function saveReadingServerSide(
 }
 
 /**
- * Save cost tracking data to dedicated table (server-side, fire and forget)
+ * Save cost tracking data to dedicated table (server-side; never throws)
  */
 export async function saveCostTracking(
   breakdown: CostBreakdown,
