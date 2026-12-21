@@ -1,19 +1,9 @@
 import type { Metadata, Viewport } from 'next'
-import { Cormorant_Garamond, DM_Sans } from 'next/font/google'
 import './globals.css'
 
-const heading = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  display: 'swap',
-  variable: '--font-heading',
-})
-
-const body = DM_Sans({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-body',
-})
+// Fonts load from a stylesheet link in the document head (see below) rather than next/font/google.
+// next/font fetches the font CSS at build time; that call is the single point that was failing the
+// production build. The font families and the --font-heading / --font-body variables are unchanged.
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://starwoven.app'),
@@ -51,7 +41,15 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps): React.ReactElement {
   return (
-    <html lang="en" className={`${heading.variable} ${body.variable}`}>
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;700&display=swap"
+        />
+      </head>
       <body className="min-h-screen bg-cosmic-black text-cream antialiased">{children}</body>
     </html>
   )

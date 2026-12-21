@@ -4,6 +4,10 @@
 
 /* CSS Custom Properties - Cosmic Palette */
 :root {
+  /* Type (loaded via the stylesheet link in layout.tsx) */
+  --font-heading: 'Cormorant Garamond';
+  --font-body: 'DM Sans';
+
   /* Depths */
   --void: #030308;
   --cosmic-black: #070711;
