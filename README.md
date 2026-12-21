@@ -26,6 +26,26 @@ The conceptual basis draws on remote viewing protocols, where multiple independe
 
 ---
 
+## Who This Is For
+
+- **Someone grieving.** They have a thing they never got to say to a person who died, and they want a quiet place to say it and sit with an answer.
+- **Someone at a decision.** They want to hear their own question reflected back from several directions before they choose.
+- **Someone asking about love.** They want to slow down and look at a connection instead of refreshing their phone.
+- **Someone curious about how these systems differ.** They want to see what five separate oracles say to the same question, and where they agree.
+
+Full stories per message type are in [docs/USER-STORIES.md](docs/USER-STORIES.md).
+
+## Why Contribute
+
+- **Prompt and evaluation people.** The review layer scores coherence across five providers. Better rubrics and better failure handling make every reading more honest.
+- **Engineers.** Provider model IDs retire without warning, as one did in 2026 and silently removed an oracle. Health checks and graceful replacement are open work.
+- **Writers and designers.** The voice rules are strict on purpose. Help keep it calm, plain and free of cliche.
+- **Researchers.** Where five independent systems converge on the same image for the same question is a real and under-studied thing.
+
+## The Larger Idea
+
+People have always asked questions of something outside themselves, with cards, with coins, with prayer. Starwoven is an experiment in doing that openly with several systems at once, showing every source reading beside the combined one, so the person can see how the answer was made. It treats a reading as a prompt for a person's own reflection and labels it as such. The pattern underneath, many independent voices, one visible synthesis, nothing hidden, applies well beyond this app.
+
 ## Tech Stack
 
 | Layer      | Technology                |
