@@ -4,6 +4,8 @@
 
 **SHIP WITHOUT A PER-CHANGE PERMISSION GATE.** Branch, commit, push, open a PR, and merge. Do not stop to ask before each change — reverts and clean PR history are the safety net. Never push straight to `main`.
 
+**Claude may merge its own pull requests, without asking first, as long as an issue is attached to the PR.** No issue, no merge: open or find the issue first.
+
 **ASK FIRST RATHER THAN FIX LATER.** When in doubt about intent, approach, or scope, ask a clarifying question rather than making assumptions. It is always easier to ask than to undo.
 
 **NO TECH DEBT.** If a feature needs persistence, logging, error handling, or integration, implement it now. Do not defer work to "v2," create placeholder TODOs, or spin up new GitHub issues to pass work down the line. If a piece of infrastructure is required for the feature to be complete, it is part of the feature. Build it now.
