@@ -97,16 +97,6 @@ One endpoint does the orchestration.
 { status: 'complete' | 'partial', threads: ModelResponse[], synthesis: string, failedModels?: string[] }
 ```
 
-## The family
-
-Starwoven is the Cerebral Magic wing of King Maki Lisk's studio. The whole thing has a front door.
-
-| Project                                                             | What it does                                                     | Why it belongs here                                                      |
-| ------------------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| **[King Maki Lisk](https://github.com/makijurowski/KingMakiLisk)**  | The hub. One page linking to everything we build.                | The front door. Starwoven is the chapel with no collection plate.        |
-| **[Deception Pass](https://github.com/Glass-Finch/DeceptionPass)**  | A local-first vault and rights cards for people in danger.       | The same studio builds for the lock screen and for the soul.             |
-| **[image-password](https://github.com/Glass-Finch/image-password)** | A gate you pass by recognising what only the invited would know. | The same instinct: let the right one through, keep the mechanism honest. |
-
 ## Tech stack
 
 | Layer      | Technology                |
@@ -184,14 +174,9 @@ The full tree, the API contract, cost tracking and the coherence rubric are in `
 
 We are **Maki Lisk** (King Maki Lisk), a software and data engineer who came up through Apprenti at Microsoft and went on to Northwestern Mutual. We are also an author, an artist, a mother of eight, a sound healer and frequency advisor, and a write-in candidate for president. We design and direct everything in this repository.
 
-**Glass Finch Development Studios** is our studio: one founder, no investors, and the work of whole teams shipped by one person.  
-It makes proof that God exists and a way in for everyone, websites built around one person at a time, games, and tools for people who are being watched, controlled or erased.  
-Every line is open source and free, so anyone can read exactly what it does: [github.com/Glass-Finch](https://github.com/Glass-Finch).
+Glass Finch Development Studios and Cerebral Magic are ours too. Who we are, and how everything we build fits together, is told once, on [the King Maki Lisk README](https://github.com/makijurowski/KingMakiLisk#the-family).
 
-**Cerebral Magic** is the company we founded in 2026. It is the home of our healing, coaching and creative work: [CerebralMagic.co](https://cerebralmagic.co).
-
-<!-- The same footer closes every README we have. -->
----
+## <!-- The same footer closes every README we have. -->
 
 **Use it:** [Starwoven](https://starwoven.app) | [Deception Pass](https://deception-pass.vercel.app) | [TransTrackr](https://transtrackr.vercel.app) | [TranscribeMe](https://transcribe-me-site.vercel.app) | [Audio Queendom](https://fl-server-site.vercel.app) | [Trials of the Fairies](https://yugioh.shubadub.com)
 
