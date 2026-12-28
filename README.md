@@ -176,8 +176,7 @@ We are **Maki Lisk** (King Maki Lisk), a software and data engineer who came up 
 
 Glass Finch Development Studios and Cerebral Magic are ours too. Who we are, and how everything we build fits together, is told once, on [the King Maki Lisk README](https://github.com/makijurowski/KingMakiLisk#the-family).
 
-<!-- The same footer closes every README we have. -->
----
+## <!-- The same footer closes every README we have. -->
 
 **Use it:** [Starwoven](https://starwoven.app) | [Deception Pass](https://deception-pass.vercel.app) | [TransTrackr](https://transtrackr.vercel.app) | [TranscribeMe](https://transcribe-me-site.vercel.app) | [Audio Queendom](https://fl-server-site.vercel.app) | [Trials of the Fairies](https://yugioh.shubadub.com)
 
