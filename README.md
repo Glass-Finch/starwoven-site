@@ -103,7 +103,7 @@ Starwoven is the Cerebral Magic wing of King Maki Lisk's studio. The whole thing
 
 | Project                                                             | What it does                                                     | Why it belongs here                                                      |
 | ------------------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| **[King Maki Lisk](https://github.com/makijurowski/KingMakiLisk)**  | The hub. One page linking to everything we build.              | The front door. Starwoven is the chapel with no collection plate.        |
+| **[King Maki Lisk](https://github.com/makijurowski/KingMakiLisk)**  | The hub. One page linking to everything we build.                | The front door. Starwoven is the chapel with no collection plate.        |
 | **[Deception Pass](https://github.com/Glass-Finch/DeceptionPass)**  | A local-first vault and rights cards for people in danger.       | The same studio builds for the lock screen and for the soul.             |
 | **[image-password](https://github.com/Glass-Finch/image-password)** | A gate you pass by recognising what only the invited would know. | The same instinct: let the right one through, keep the mechanism honest. |
 
