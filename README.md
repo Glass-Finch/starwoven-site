@@ -168,6 +168,14 @@ The full tree, the API contract, cost tracking and the coherence rubric are in `
 
 **MIT.**
 
+## Where this sits in the larger work
+
+Starwoven is one room in a house that one person built. The same hand made MirrorHR, the open epilepsy alarm for kids from Microsoft's hackathon, the Hotel Deadland serial, the King Maki records and The Book of Maki, and every piece points at the others.
+
+- **We think in systems, so we build worlds.** Five oracles, a referee and a rubric are a story told as architecture.
+- **We do not wait for a gatekeeper.** No lab, church or studio signed off on this. One person shipped it and left the code open.
+- **It is for builders, lore hunters and anybody with a question.** If you make art with new tools, take the plumbing. If you like a story where the life and the show blur, this is one of its doors.
+
 ## Who makes this
 
 We are **Maki Lisk** (King Maki Lisk), a software and data engineer who came up through Apprenti at Microsoft and went on to Northwestern Mutual. We are also an author, an artist, a mother of eight, a sound healer and frequency advisor, and a write-in candidate for president. We design and direct everything in this repository.
