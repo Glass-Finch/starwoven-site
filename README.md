@@ -11,6 +11,10 @@
 </p>
 
 <p align="center">
+  Proof of God and the holographic universe by asking rival AIs the same question about your love life, your dead grandfather or your next big decision, then a sixth to synthesize into one clear message. Next.js, TypeScript, and five oracles who would never otherwise speak to each other. Cosmic minimalism, zero emojis, about 24 cents a reading.
+</p>
+
+<p align="center">
   <a href="https://starwoven.app"><strong>Live: starwoven.app</strong></a>
 </p>
 
