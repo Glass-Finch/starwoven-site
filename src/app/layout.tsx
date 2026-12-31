@@ -8,19 +8,22 @@ import './globals.css'
 export const metadata: Metadata = {
   metadataBase: new URL('https://starwoven.app'),
   title: 'Starwoven',
-  description: 'A question, seen from many angles.',
+  description:
+    'Proof of God & the holographic universe: 5 rival AIs get the same question about your love life, your dead grandpa or your next big call, and a 6th makes it one clear message.',
   keywords: ['consciousness', 'oracles', 'readings', 'starwoven'],
   authors: [{ name: 'Starwoven' }],
   openGraph: {
     title: 'Starwoven',
-    description: 'A question, seen from many angles.',
+    description:
+      'Proof of God & the holographic universe: 5 rival AIs get the same question about your love life, your dead grandpa or your next big call, and a 6th makes it one clear message.',
     type: 'website',
     locale: 'en_US',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Starwoven',
-    description: 'A question, seen from many angles.',
+    description:
+      'Proof of God & the holographic universe: 5 rival AIs get the same question about your love life, your dead grandpa or your next big call, and a 6th makes it one clear message.',
   },
   robots: {
     index: true,
