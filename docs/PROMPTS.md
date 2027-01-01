@@ -79,8 +79,8 @@ Each AI model is represented as an oracle with its own archetype:
 | Oracle        | Model ID                  | Archetype  | Voice                           |
 | ------------- | ------------------------- | ---------- | ------------------------------- |
 | **Iris**      | `gpt-4.1`                 | The Oracle | Clarity, structured wisdom      |
-| **Luna**      | `claude-sonnet-4.5`       | The Muse   | Nuance, poetic depth            |
-| **Echo**      | `gemini-3.1-pro-preview`  | The Mirror | Patterns, reflection            |
+| **Luna**      | `claude-sonnet-5.6`       | The Muse   | Nuance, poetic depth            |
+| **Echo**      | `gemini-3.8-flash`        | The Mirror | Patterns, reflection            |
 | **Shade**     | `deepseek-reasoner`       | The Deep   | Hidden knowledge, the abyss     |
 | **Nova**      | `grok-4-1-fast-reasoning` | The Wild   | Unconventional, untamed insight |
 | **Sunweaver** | `claude-opus-4.6`         | The Weaver | Synthesis, the unified thread   |

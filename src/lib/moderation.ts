@@ -6,12 +6,11 @@
  */
 
 import type { ModerationCategory, ModerationResult } from './types'
-import { ANTHROPIC_API_VERSION, extractAnthropicTokenUsage } from './ai'
+import { callClaude } from './ai'
 import { MODERATION_TIMEOUT_MS, MODERATION_MAX_TOKENS, MODERATION_TEMPERATURE } from './constants'
 
 // Haiku for moderation: fast (~200ms) and cheap, sufficient for content screening
 const MODERATION_MODEL = 'claude-haiku-4-5-20251001'
-const MODERATION_ENDPOINT = 'https://api.anthropic.com/v1/messages'
 
 export const REJECTION_MESSAGES: Record<Exclude<ModerationCategory, 'self_harm'>, string> = {
   pii: 'For your safety, please rephrase with first names only.',
@@ -72,13 +71,6 @@ export async function moderateIntention(
   intention: string,
   messageType: string
 ): Promise<ModerationResult> {
-  const apiKey = process.env.ANTHROPIC_API_KEY
-
-  // Fail open if no API key
-  if (!apiKey) {
-    return { allowed: true, latencyMs: 0 }
-  }
-
   const startTime = Date.now()
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), MODERATION_TIMEOUT_MS)
@@ -86,34 +78,14 @@ export async function moderateIntention(
   try {
     const prompt = buildModerationPrompt(intention, messageType)
 
-    const response = await fetch(MODERATION_ENDPOINT, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': ANTHROPIC_API_VERSION,
-      },
-      body: JSON.stringify({
-        model: MODERATION_MODEL,
-        max_tokens: MODERATION_MAX_TOKENS,
-        temperature: MODERATION_TEMPERATURE,
-        messages: [{ role: 'user', content: prompt }],
-      }),
-      signal: controller.signal,
-    })
-
-    if (!response.ok) {
-      // Fail open on API errors
-      console.warn('Moderation API error:', response.status)
-      return { allowed: true, latencyMs: Date.now() - startTime }
-    }
-
-    const data = await response.json()
-    const text: string = data.content?.[0]?.text || ''
+    const { content: text, tokenUsage } = await callClaude(
+      MODERATION_MODEL,
+      prompt,
+      controller.signal,
+      MODERATION_MAX_TOKENS,
+      MODERATION_TEMPERATURE
+    )
     const jsonMatch = text.match(/\{[\s\S]*\}/)
-
-    // Extract token usage from Anthropic response
-    const tokenUsage = extractAnthropicTokenUsage(data)
 
     if (!jsonMatch) {
       // Fail open on parse errors

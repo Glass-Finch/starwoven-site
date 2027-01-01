@@ -13,14 +13,14 @@ import type { AIModel, TokenUsage, ReadingCost } from './types'
 const PRICING: Record<string, { input: number; output: number }> = {
   // Channeling oracles
   'gpt-4.1': { input: 2.0, output: 8.0 },
-  'claude-sonnet-4.5': { input: 3.0, output: 15.0 },
-  'gemini-3.1-pro-preview': { input: 2.0, output: 12.0 },
+  'claude-sonnet-5.6': { input: 2.0, output: 10.0 },
+  'gemini-3.8-flash': { input: 1.5, output: 7.5 },
   'deepseek-reasoner': { input: 0.28, output: 0.42 },
   'grok-4-1-fast-reasoning': { input: 0.2, output: 0.5 },
   // Moderation (Haiku 4.5)
   moderation: { input: 1.0, output: 5.0 },
-  // Review (Sonnet 4.5)
-  review: { input: 3.0, output: 15.0 },
+  // Review (Sonnet 5.6)
+  review: { input: 2.0, output: 10.0 },
   // Synthesis (Opus 4.6)
   synthesis: { input: 5.0, output: 25.0 },
 }
@@ -62,7 +62,7 @@ export function logReadingCost(params: {
     pricingKey: string
   ): { inputTokens: number; outputTokens: number; costUSD: number } | null {
     if (!tokens) return null
-    const cost = estimateCostUSD(tokens, pricingKey)
+    const cost = estimateCostUSD(tokens, tokens.pricingKey ?? pricingKey)
     totalTokens += tokens.totalTokens
     totalCost += cost
     return { inputTokens: tokens.inputTokens, outputTokens: tokens.outputTokens, costUSD: cost }

@@ -97,8 +97,8 @@ describe('buildChannelingPrompt', () => {
 describe('buildSynthesisPrompt', () => {
   const mockResponses = [
     { model: 'gpt-4.1', content: 'First impression content' },
-    { model: 'claude-sonnet-4.5', content: 'Second impression content' },
-    { model: 'gemini-3.1-pro-preview', content: 'Third impression content' },
+    { model: 'claude-sonnet-5.6', content: 'Second impression content' },
+    { model: 'gemini-3.8-flash', content: 'Third impression content' },
   ]
 
   it('includes the intention', () => {
@@ -139,8 +139,8 @@ describe('buildSynthesisPrompt', () => {
 describe('buildAnalysisPrompt', () => {
   const mockResponses = [
     { model: 'gpt-4.1', content: 'Response one' },
-    { model: 'claude-sonnet-4.5', content: 'Response two' },
-    { model: 'gemini-3.1-pro-preview', content: 'Response three' },
+    { model: 'claude-sonnet-5.6', content: 'Response two' },
+    { model: 'gemini-3.8-flash', content: 'Response three' },
   ]
 
   it('includes all responses', () => {

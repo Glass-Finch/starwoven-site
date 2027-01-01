@@ -92,13 +92,14 @@ export interface TokenUsage {
   inputTokens: number
   outputTokens: number
   totalTokens: number
+  pricingKey?: string // Set when a stand-in model did the work
 }
 
 // AI Model responses
 export type AIModel =
   | 'gpt-4.1'
-  | 'claude-sonnet-4.5'
-  | 'gemini-3.1-pro-preview'
+  | 'claude-sonnet-5.6'
+  | 'gemini-3.8-flash'
   | 'deepseek-reasoner'
   | 'grok-4-1-fast-reasoning'
 
@@ -111,6 +112,7 @@ export interface ModelResponse {
   error?: string
   latencyMs?: number
   tokenUsage?: TokenUsage
+  standIn?: string // Shown in place of the model name when another model answered
 }
 
 // Validation result from QA layer

@@ -6,35 +6,35 @@ Starwoven uses 8 API calls per successful reading. This document tracks per-read
 
 Based on typical token usage (~1,500 input / ~800 output per channeling call, ~3,000 input / ~200 output for moderation, ~6,000 input / ~4,000 output for review, ~8,000 input / ~3,000 output for synthesis):
 
-| Stage      | Model                  | Input Tokens | Output Tokens | Est. Cost  |
-| ---------- | ---------------------- | ------------ | ------------- | ---------- |
-| Moderation | Claude Haiku 4.5       | ~3,000       | ~200          | $0.004     |
-| Iris       | GPT-4.1                | ~1,500       | ~800          | $0.009     |
-| Luna       | Claude Sonnet 4.5      | ~1,500       | ~800          | $0.017     |
-| Echo       | Gemini 3.1 Pro Preview | ~1,500       | ~800          | $0.013     |
-| Shade      | DeepSeek Reasoner      | ~1,500       | ~800          | $0.001     |
-| Nova       | Grok 4.1 Fast          | ~1,500       | ~800          | $0.001     |
-| Review     | Claude Sonnet 4.5      | ~6,000       | ~4,000        | $0.078     |
-| Synthesis  | Claude Opus 4.6        | ~8,000       | ~3,000        | $0.115     |
-| **Total**  |                        |              |               | **~$0.24** |
+| Stage      | Model             | Input Tokens | Output Tokens | Est. Cost  |
+| ---------- | ----------------- | ------------ | ------------- | ---------- |
+| Moderation | Claude Haiku 4.5  | ~3,000       | ~200          | $0.004     |
+| Iris       | GPT-4.1           | ~1,500       | ~800          | $0.009     |
+| Luna       | Claude Sonnet 5.6 | ~1,500       | ~800          | $0.011     |
+| Echo       | Gemini 3.8 Flash  | ~1,500       | ~800          | $0.008     |
+| Shade      | DeepSeek Reasoner | ~1,500       | ~800          | $0.001     |
+| Nova       | Grok 4.1 Fast     | ~1,500       | ~800          | $0.001     |
+| Review     | Claude Sonnet 5.6 | ~6,000       | ~4,000        | $0.052     |
+| Synthesis  | Claude Opus 4.6   | ~8,000       | ~3,000        | $0.115     |
+| **Total**  |                   |              |               | **~$0.20** |
 
 **Estimated cost per reading: $0.20 - $0.30 USD**
 
-The dominant cost is synthesis (Opus 4.6) at roughly half the total, followed by review (Sonnet 4.5). The 5 channeling calls together cost less than either.
+The dominant cost is synthesis (Opus 4.6) at roughly half the total, followed by review (Sonnet 5.6). The 5 channeling calls together cost less than either.
 
 ## Per-Provider Pricing (per 1M tokens)
 
 Verified 2026-02-10.
 
-| Provider  | Model                  | Input | Output | Role                       |
-| --------- | ---------------------- | ----- | ------ | -------------------------- |
-| OpenAI    | GPT-4.1                | $2.00 | $8.00  | Iris (channeling)          |
-| Anthropic | Claude Sonnet 4.5      | $3.00 | $15.00 | Luna (channeling) + Review |
-| Google    | Gemini 3.1 Pro Preview | $2.00 | $12.00 | Echo (channeling)          |
-| DeepSeek  | DeepSeek Reasoner      | $0.28 | $0.42  | Shade (channeling)         |
-| xAI       | Grok 4.1 Fast          | $0.20 | $0.50  | Nova (channeling)          |
-| Anthropic | Claude Haiku 4.5       | $1.00 | $5.00  | Moderation                 |
-| Anthropic | Claude Opus 4.6        | $5.00 | $25.00 | Synthesis                  |
+| Provider  | Model             | Input | Output | Role                       |
+| --------- | ----------------- | ----- | ------ | -------------------------- |
+| OpenAI    | GPT-4.1           | $2.00 | $8.00  | Iris (channeling)          |
+| Anthropic | Claude Sonnet 5.6 | $2.00 | $10.00 | Luna (channeling) + Review |
+| Google    | Gemini 3.8 Flash  | $1.50 | $7.50  | Echo (channeling)          |
+| DeepSeek  | DeepSeek Reasoner | $0.28 | $0.42  | Shade (channeling)         |
+| xAI       | Grok 4.1 Fast     | $0.20 | $0.50  | Nova (channeling)          |
+| Anthropic | Claude Haiku 4.5  | $1.00 | $5.00  | Moderation                 |
+| Anthropic | Claude Opus 4.6   | $5.00 | $25.00 | Synthesis                  |
 
 ## Token Budgets
 
@@ -80,8 +80,8 @@ Example log output:
   "synthesis": { "inputTokens": 8000, "outputTokens": 3000, "costUSD": 0.115 },
   "perModel": {
     "gpt-4.1": { "inputTokens": 1500, "outputTokens": 800, "costUSD": 0.009 },
-    "claude-sonnet-4.5": { "inputTokens": 1500, "outputTokens": 800, "costUSD": 0.017 },
-    "gemini-3.1-pro-preview": { "inputTokens": 1500, "outputTokens": 800, "costUSD": 0.013 },
+    "claude-sonnet-5.6": { "inputTokens": 1500, "outputTokens": 800, "costUSD": 0.011 },
+    "gemini-3.8-flash": { "inputTokens": 1500, "outputTokens": 800, "costUSD": 0.008 },
     "deepseek-reasoner": { "inputTokens": 1500, "outputTokens": 800, "costUSD": 0.001 },
     "grok-4-1-fast-reasoning": { "inputTokens": 1500, "outputTokens": 800, "costUSD": 0.001 }
   },

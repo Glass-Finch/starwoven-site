@@ -31,7 +31,7 @@ Starwoven sends user intentions through 5 commercial AI APIs and presents respon
 - **Data training:** API data is NOT used for training by default
 - **Status:** Compliant
 
-### Anthropic (Claude Sonnet 4.5 — Luna / Claude Opus 4.6 — Sunweaver / Claude Haiku — moderation)
+### Anthropic (Claude Sonnet 5.6 — Luna / Claude Opus 4.6 — Sunweaver / Claude Haiku — moderation)
 
 - **Terms reviewed:** Usage Policy (Sept 2025 update), API Terms, Privacy Policy
 - **Entertainment use:** Permitted, explicitly allowed for consumer-facing applications
@@ -39,7 +39,9 @@ Starwoven sends user intentions through 5 commercial AI APIs and presents respon
 - **Data training:** Commercial API data NOT used for training
 - **Status:** Compliant
 
-### Google (Gemini 3.1 Pro Preview — Echo)
+### Google (Gemini 3.8 Flash — Echo)
+
+On the free tier, Google uses prompts to improve its products. Paid billing on the key turns that off.
 
 - **Terms reviewed:** Generative AI Terms, API Terms of Service, Usage Policies
 - **Entertainment use:** Permitted and encouraged

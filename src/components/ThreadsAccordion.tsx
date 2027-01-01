@@ -44,7 +44,9 @@ export function ThreadsAccordion({ threads }: ThreadsAccordionProps): React.Reac
                   <div className="w-2 h-2 rounded-full" style={{ backgroundColor: oracle.color }} />
                   <span className="text-sm text-cream">
                     {oracle.name}
-                    <span className="text-xs text-cream-muted ml-1">({oracle.shortModel})</span>
+                    <span className="text-xs text-cream-muted ml-1">
+                      ({thread.standIn ?? oracle.shortModel})
+                    </span>
                   </span>
                 </div>
                 <svg

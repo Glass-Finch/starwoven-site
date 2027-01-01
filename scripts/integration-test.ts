@@ -63,7 +63,7 @@ const providers: ProviderTest[] = [
     },
   },
   {
-    model: 'claude-sonnet-4.5',
+    model: 'claude-sonnet-5.6',
     name: 'Luna (Anthropic)',
     apiKeyEnv: 'ANTHROPIC_API_KEY',
     call: async (prompt: string) => {
@@ -75,29 +75,30 @@ const providers: ProviderTest[] = [
           'anthropic-version': ANTHROPIC_API_VERSION,
         },
         body: JSON.stringify({
-          model: 'claude-sonnet-4-5',
-          max_tokens: 1024,
+          model: 'claude-sonnet-5-6',
+          max_tokens: 5024,
+          output_config: { effort: 'low' },
           messages: [{ role: 'user', content: prompt }],
         }),
         signal: AbortSignal.timeout(TIMEOUT_MS),
       })
       if (!res.ok) throw new Error(`${res.status}: ${await res.text()}`)
       const data = await res.json()
-      return data.content[0]?.text || ''
+      return data.content?.find((b: { type: string }) => b.type === 'text')?.text || ''
     },
   },
   {
-    model: 'gemini-3.0-pro',
+    model: 'gemini-3.8-flash',
     name: 'Echo (Google)',
     apiKeyEnv: 'GOOGLE_API_KEY',
     call: async (prompt: string) => {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent?key=${process.env.GOOGLE_API_KEY}`
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${process.env.GOOGLE_API_KEY}`
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { maxOutputTokens: 4096, temperature: 0.8 },
+          generationConfig: { maxOutputTokens: 7000, thinkingConfig: { thinkingLevel: 'low' } },
         }),
         signal: AbortSignal.timeout(TIMEOUT_MS),
       })
@@ -247,8 +248,9 @@ async function main() {
           'anthropic-version': ANTHROPIC_API_VERSION,
         },
         body: JSON.stringify({
-          model: 'claude-sonnet-4-5',
-          max_tokens: 4096,
+          model: 'claude-sonnet-5-6',
+          max_tokens: 8192,
+          output_config: { effort: 'low' },
           messages: [{ role: 'user', content: analysisPrompt }],
         }),
         signal: AbortSignal.timeout(15000),
@@ -257,7 +259,7 @@ async function main() {
       if (!res.ok) throw new Error(`${res.status}: ${await res.text()}`)
 
       const data = await res.json()
-      const text = data.content?.[0]?.text || ''
+      const text = data.content?.find((b: { type: string }) => b.type === 'text')?.text || ''
       const latency = Date.now() - start
 
       // Verify JSON structure
