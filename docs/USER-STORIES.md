@@ -406,7 +406,7 @@ Avoid: rotating mystical phrases, anything that sounds like a loading screen wro
 | ------ | ---------- | ---------------------- |
 | Iris   | The Oracle | "Iris (GPT-4.1)"       |
 | Luna   | The Muse   | "Luna (Claude Sonnet)" |
-| Echo   | The Mirror | "Echo (Gemini Pro)"    |
+| Echo   | The Mirror | "Echo (Gemini Flash)"  |
 | Shade  | The Deep   | "Shade (DeepSeek)"     |
 | Nova   | The Wild   | "Nova (Grok)"          |
 
@@ -608,7 +608,7 @@ The QA layer acts as an **editor**, not a **gatekeeper**. It cleans up responses
 **Acceptance Criteria:**
 
 - Toggled via query param (e.g., `?debug=true`) or dev-only UI control
-- Shows model shortnames in parentheses next to oracle names (e.g., "Luna (claude-sonnet-4.5)")
+- Shows model shortnames in parentheses next to oracle names (e.g., "Luna (claude-sonnet-5.6)")
 - Shows raw coherence score and rubric dimension breakdowns
 - Shows per-oracle latency and validation status
 - Not visible to regular users in production

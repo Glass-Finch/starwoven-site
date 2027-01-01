@@ -15,7 +15,7 @@ import type {
   CoherenceRubric,
 } from './types'
 import { buildAnalysisPrompt } from './prompts'
-import { ORACLE_INFO, ANTHROPIC_API_VERSION, extractAnthropicTokenUsage } from './ai'
+import { ORACLE_INFO, callClaude } from './ai'
 import { ANALYSIS_TIMEOUT_MS, ANALYSIS_MAX_TOKENS, REVIEW_TEMPERATURE } from './constants'
 
 /**
@@ -23,12 +23,8 @@ import { ANALYSIS_TIMEOUT_MS, ANALYSIS_MAX_TOKENS, REVIEW_TEMPERATURE } from './
  */
 export const MIN_VALID_RESPONSES = 3
 
-// Analysis model config (Claude Sonnet for validation + coherence + editing)
-const ANALYSIS_CONFIG = {
-  apiKey: process.env.ANTHROPIC_API_KEY,
-  endpoint: 'https://api.anthropic.com/v1/messages',
-  modelId: 'claude-sonnet-4-5',
-}
+// Analysis model (Claude Sonnet for validation + coherence + editing)
+const ANALYSIS_MODEL_ID = 'claude-sonnet-5-6'
 
 // Oracle-specific error messages (understated, in-character)
 const ORACLE_ERROR_MESSAGES: Record<AIModel, { refusal: string; timeout: string }> = {
@@ -36,11 +32,11 @@ const ORACLE_ERROR_MESSAGES: Record<AIModel, { refusal: string; timeout: string 
     refusal: 'Iris looked away.',
     timeout: "Iris didn't respond in time.",
   },
-  'claude-sonnet-4.5': {
+  'claude-sonnet-5.6': {
     refusal: 'Luna offered nothing.',
     timeout: 'Luna drifted elsewhere.',
   },
-  'gemini-3.1-pro-preview': {
+  'gemini-3.8-flash': {
     refusal: 'Echo returned silence.',
     timeout: 'Echo went quiet.',
   },
@@ -238,11 +234,6 @@ export async function analyzeResponses(
     return buildFallbackResults(responses, 'Insufficient responses for analysis')
   }
 
-  // Skip if API key not configured
-  if (!ANALYSIS_CONFIG.apiKey) {
-    return buildFallbackResults(responses, 'Analysis skipped (no API key)')
-  }
-
   const startTime = Date.now()
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), ANALYSIS_TIMEOUT_MS)
@@ -254,33 +245,14 @@ export async function analyzeResponses(
       messageType
     )
 
-    const apiResponse = await fetch(ANALYSIS_CONFIG.endpoint, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': ANALYSIS_CONFIG.apiKey,
-        'anthropic-version': ANTHROPIC_API_VERSION,
-      },
-      body: JSON.stringify({
-        model: ANALYSIS_CONFIG.modelId,
-        max_tokens: ANALYSIS_MAX_TOKENS,
-        temperature: REVIEW_TEMPERATURE,
-        messages: [{ role: 'user', content: prompt }],
-      }),
-      signal: controller.signal,
-    })
-
-    if (!apiResponse.ok) {
-      console.warn('Analysis API error:', apiResponse.status)
-      return buildFallbackResults(responses, 'Analysis API error, using regex cleanup')
-    }
-
-    const data = await apiResponse.json()
-    const text = data.content?.[0]?.text || ''
+    const { content: text, tokenUsage: reviewTokenUsage } = await callClaude(
+      ANALYSIS_MODEL_ID,
+      prompt,
+      controller.signal,
+      ANALYSIS_MAX_TOKENS,
+      REVIEW_TEMPERATURE
+    )
     const latencyMs = Date.now() - startTime
-
-    // Extract token usage from Anthropic response
-    const reviewTokenUsage = extractAnthropicTokenUsage(data)
 
     // Parse JSON response
     const jsonMatch = text.match(/\{[\s\S]*\}/)

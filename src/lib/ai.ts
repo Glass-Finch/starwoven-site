@@ -10,9 +10,18 @@ import {
   SYNTHESIS_MAX_TOKENS,
   CHANNELING_TEMPERATURE,
   SYNTHESIS_TEMPERATURE,
+  THINKING_ROOM_TOKENS,
 } from './constants'
 import { ROUTE_ERRORS } from './errors'
 export const ANTHROPIC_API_VERSION = '2023-06-01'
+const ANTHROPIC_ENDPOINT = 'https://api.anthropic.com/v1/messages'
+
+// Answers for Claude when Anthropic refuses a call
+const STAND_IN = {
+  endpoint: 'https://api.openai.com/v1/chat/completions',
+  modelId: 'gpt-4.1',
+  label: 'GPT-4.1, standing in',
+}
 
 interface ProviderConfig {
   model: AIModel
@@ -29,17 +38,17 @@ export const ORACLE_INFO: Record<
   { name: string; archetype: string; color: string; shortModel: string }
 > = {
   'gpt-4.1': { name: 'Iris', archetype: 'The Oracle', color: '#10a37f', shortModel: 'GPT-4.1' },
-  'claude-sonnet-4.5': {
+  'claude-sonnet-5.6': {
     name: 'Luna',
     archetype: 'The Muse',
     color: '#d97706',
     shortModel: 'Claude Sonnet',
   },
-  'gemini-3.1-pro-preview': {
+  'gemini-3.8-flash': {
     name: 'Echo',
     archetype: 'The Mirror',
     color: '#4285f4',
-    shortModel: 'Gemini Pro',
+    shortModel: 'Gemini Flash',
   },
   'deepseek-reasoner': {
     name: 'Shade',
@@ -68,21 +77,21 @@ const PROVIDER_CONFIGS: ProviderConfig[] = [
     modelId: 'gpt-4.1',
   },
   {
-    model: 'claude-sonnet-4.5',
-    oracle: ORACLE_INFO['claude-sonnet-4.5'].name,
-    archetype: ORACLE_INFO['claude-sonnet-4.5'].archetype,
+    model: 'claude-sonnet-5.6',
+    oracle: ORACLE_INFO['claude-sonnet-5.6'].name,
+    archetype: ORACLE_INFO['claude-sonnet-5.6'].archetype,
     apiKey: process.env.ANTHROPIC_API_KEY,
     endpoint: 'https://api.anthropic.com/v1/messages',
-    modelId: 'claude-sonnet-4-5',
+    modelId: 'claude-sonnet-5-6',
   },
   {
-    model: 'gemini-3.1-pro-preview',
-    oracle: ORACLE_INFO['gemini-3.1-pro-preview'].name,
-    archetype: ORACLE_INFO['gemini-3.1-pro-preview'].archetype,
+    model: 'gemini-3.8-flash',
+    oracle: ORACLE_INFO['gemini-3.8-flash'].name,
+    archetype: ORACLE_INFO['gemini-3.8-flash'].archetype,
     apiKey: process.env.GOOGLE_API_KEY,
     endpoint:
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent',
-    modelId: 'gemini-3.1-pro-preview',
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent',
+    modelId: 'gemini-3.8-flash',
   },
   {
     model: 'deepseek-reasoner',
@@ -102,24 +111,20 @@ const PROVIDER_CONFIGS: ProviderConfig[] = [
   },
 ]
 
-// Synthesis model config (Claude Opus 4.6)
-const SYNTHESIS_CONFIG = {
-  apiKey: process.env.ANTHROPIC_API_KEY,
-  endpoint: 'https://api.anthropic.com/v1/messages',
-  modelId: 'claude-opus-4-6',
-}
+// Synthesis model (Claude Opus 4.6)
+const SYNTHESIS_MODEL_ID = 'claude-opus-4-6'
 
 // Return type for provider call functions
 interface ProviderResult {
   content: string
   tokenUsage?: TokenUsage
+  standIn?: string // Set when another model answered in place of the one asked for
 }
 
 /**
  * Extract token usage from Anthropic API response.
- * Shared across channeling, moderation, and review calls.
  */
-export function extractAnthropicTokenUsage(data: {
+function extractAnthropicTokenUsage(data: {
   usage?: { input_tokens?: number; output_tokens?: number }
 }): TokenUsage | undefined {
   if (!data.usage) return undefined
@@ -177,17 +182,20 @@ async function callOpenAICompatible(
 
 /**
  * Call Anthropic API
+ *
+ * Claude 5 models reject sampling parameters and always think first, so they get
+ * an effort level and room to think instead of a temperature.
  */
 async function callAnthropic(
-  endpoint: string,
   apiKey: string,
   modelId: string,
   prompt: string,
   signal: AbortSignal,
-  maxTokens: number = CHANNELING_MAX_TOKENS,
-  temperature: number = CHANNELING_TEMPERATURE
+  maxTokens: number,
+  temperature: number
 ): Promise<ProviderResult> {
-  const response = await fetch(endpoint, {
+  const alwaysThinks = /^claude-(opus|sonnet|haiku)-5/.test(modelId)
+  const response = await fetch(ANTHROPIC_ENDPOINT, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -196,9 +204,10 @@ async function callAnthropic(
     },
     body: JSON.stringify({
       model: modelId,
-      max_tokens: maxTokens,
-      temperature,
       messages: [{ role: 'user', content: prompt }],
+      ...(alwaysThinks
+        ? { max_tokens: maxTokens + THINKING_ROOM_TOKENS, output_config: { effort: 'low' } }
+        : { max_tokens: maxTokens, temperature }),
     }),
     signal,
   })
@@ -208,11 +217,58 @@ async function callAnthropic(
     throw new Error(`API error: ${response.status} - ${error}`)
   }
 
-  const data = await response.json()
+  const data: {
+    content?: { type: string; text?: string }[]
+    usage?: { input_tokens?: number; output_tokens?: number }
+  } = await response.json()
+  const content = (data.content ?? [])
+    .filter((block) => block.type === 'text')
+    .map((block) => block.text ?? '')
+    .join('')
+  if (!content) throw new Error('API error: empty response')
 
-  return {
-    content: data.content[0]?.text || '',
-    tokenUsage: extractAnthropicTokenUsage(data),
+  return { content, tokenUsage: extractAnthropicTokenUsage(data) }
+}
+
+/**
+ * Call Claude, and hand the prompt to GPT-4.1 if Anthropic turns it down
+ * (bad key, no credit, retired model, outage). One refused key used to silence
+ * Luna, the review, the safety screen and the synthesis all at once.
+ */
+export async function callClaude(
+  modelId: string,
+  prompt: string,
+  signal: AbortSignal,
+  maxTokens: number,
+  temperature: number
+): Promise<ProviderResult> {
+  const anthropicKey = process.env.ANTHROPIC_API_KEY
+  const standInKey = process.env.OPENAI_API_KEY
+
+  try {
+    if (!anthropicKey) throw new Error('Anthropic API key not configured')
+    return await callAnthropic(anthropicKey, modelId, prompt, signal, maxTokens, temperature)
+  } catch (error) {
+    if (signal.aborted || !standInKey) throw error
+    console.warn(
+      `${modelId} unavailable, using ${STAND_IN.modelId}:`,
+      error instanceof Error ? error.message.slice(0, 200) : error
+    )
+    const result = await callOpenAICompatible(
+      STAND_IN.endpoint,
+      standInKey,
+      STAND_IN.modelId,
+      prompt,
+      signal,
+      maxTokens,
+      temperature
+    )
+    if (!result.content) throw new Error('API error: empty response')
+    return {
+      content: result.content,
+      tokenUsage: result.tokenUsage && { ...result.tokenUsage, pricingKey: STAND_IN.modelId },
+      standIn: STAND_IN.label,
+    }
   }
 }
 
@@ -224,8 +280,7 @@ async function callGoogleAI(
   apiKey: string,
   prompt: string,
   signal: AbortSignal,
-  maxTokens: number = CHANNELING_MAX_TOKENS,
-  temperature: number = CHANNELING_TEMPERATURE
+  maxTokens: number = CHANNELING_MAX_TOKENS
 ): Promise<ProviderResult> {
   const url = `${endpoint}?key=${apiKey}`
 
@@ -237,8 +292,8 @@ async function callGoogleAI(
     body: JSON.stringify({
       contents: [{ parts: [{ text: prompt }] }],
       generationConfig: {
-        maxOutputTokens: maxTokens,
-        temperature,
+        maxOutputTokens: maxTokens + THINKING_ROOM_TOKENS,
+        thinkingConfig: { thinkingLevel: 'low' },
       },
     }),
     signal,
@@ -266,7 +321,12 @@ async function callGoogleAI(
     : undefined
 
   return {
-    content: data.candidates?.[0]?.content?.parts?.[0]?.text || '',
+    content: (
+      (data.candidates?.[0]?.content?.parts ?? []) as { text?: string; thought?: boolean }[]
+    )
+      .filter((part) => !part.thought)
+      .map((part) => part.text ?? '')
+      .join(''),
     tokenUsage,
   }
 }
@@ -277,7 +337,8 @@ async function callGoogleAI(
 async function callChannelingModel(config: ProviderConfig, prompt: string): Promise<ModelResponse> {
   const startTime = Date.now()
 
-  if (!config.apiKey) {
+  // Luna has a stand-in, so a missing key does not silence her
+  if (!config.apiKey && config.model !== 'claude-sonnet-5.6') {
     return {
       model: config.model,
       oracle: config.oracle,
@@ -294,20 +355,20 @@ async function callChannelingModel(config: ProviderConfig, prompt: string): Prom
   try {
     let result: ProviderResult
 
-    if (config.model === 'claude-sonnet-4.5') {
-      result = await callAnthropic(
-        config.endpoint,
-        config.apiKey,
+    if (config.model === 'claude-sonnet-5.6') {
+      result = await callClaude(
         config.modelId,
         prompt,
-        controller.signal
+        controller.signal,
+        CHANNELING_MAX_TOKENS,
+        CHANNELING_TEMPERATURE
       )
-    } else if (config.model === 'gemini-3.1-pro-preview') {
-      result = await callGoogleAI(config.endpoint, config.apiKey, prompt, controller.signal)
+    } else if (config.model === 'gemini-3.8-flash') {
+      result = await callGoogleAI(config.endpoint, config.apiKey ?? '', prompt, controller.signal)
     } else {
       result = await callOpenAICompatible(
         config.endpoint,
-        config.apiKey,
+        config.apiKey ?? '',
         config.modelId,
         prompt,
         controller.signal
@@ -322,6 +383,7 @@ async function callChannelingModel(config: ProviderConfig, prompt: string): Prom
       status: 'success',
       latencyMs: Date.now() - startTime,
       tokenUsage: result.tokenUsage,
+      standIn: result.standIn,
     }
   } catch (error) {
     const isTimeout = error instanceof Error && error.name === 'AbortError'
@@ -353,18 +415,12 @@ export async function callAllChannelingModels(prompt: string): Promise<ModelResp
  * Call synthesis model (Claude Opus)
  */
 export async function callSynthesisModel(prompt: string): Promise<ProviderResult> {
-  if (!SYNTHESIS_CONFIG.apiKey) {
-    throw new Error('Anthropic API key not configured')
-  }
-
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), SYNTHESIS_TIMEOUT_MS)
 
   try {
-    return await callAnthropic(
-      SYNTHESIS_CONFIG.endpoint,
-      SYNTHESIS_CONFIG.apiKey,
-      SYNTHESIS_CONFIG.modelId,
+    return await callClaude(
+      SYNTHESIS_MODEL_ID,
       prompt,
       controller.signal,
       SYNTHESIS_MAX_TOKENS,

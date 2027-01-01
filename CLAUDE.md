@@ -185,7 +185,7 @@ Use the short archetypal names as IDs:
 
 ### Minimize API Costs During Development
 
-Each full reading costs ~$0.24 in API calls. Avoid unnecessary full runs:
+Each full reading costs ~$0.20 in API calls. Avoid unnecessary full runs:
 
 - **Coordinate changes**: Verify with unit tests (`npm test`), not full readings. Coordinates are pure functions.
 - **UI changes**: Use the browser dev server — no API calls needed until the channeling step.
@@ -324,11 +324,13 @@ GitHub Actions (`.github/workflows/ci.yml`) runs on push to main/dev and PRs:
 | Oracle        | Provider  | Model                   | Archetype              |
 | ------------- | --------- | ----------------------- | ---------------------- |
 | **Iris**      | OpenAI    | gpt-4.1                 | The Oracle             |
-| **Luna**      | Anthropic | claude-sonnet-4.5       | The Muse               |
-| **Echo**      | Google    | gemini-3.1-pro-preview  | The Mirror             |
+| **Luna**      | Anthropic | claude-sonnet-5.6       | The Muse               |
+| **Echo**      | Google    | gemini-3.8-flash        | The Mirror             |
 | **Shade**     | DeepSeek  | deepseek-reasoner       | The Deep               |
 | **Nova**      | xAI       | grok-4-1-fast-reasoning | The Wild               |
 | **Sunweaver** | Anthropic | claude-opus-4.6         | The Weaver (synthesis) |
+
+**When Anthropic refuses a call** (bad key, no credit, retired model), `callClaude` in `src/lib/ai.ts` hands the prompt to GPT-4.1, so Luna, the review, moderation, and the synthesis keep working. Luna's label then reads "GPT-4.1, standing in". Echo runs on Gemini 3.8 Flash because it has a free tier; Gemini 3.1 Pro needs billing on the Google key.
 
 ### Latest Model Versions by Provider
 
@@ -337,8 +339,8 @@ When choosing models for new features or scripts, use the latest available versi
 | Provider  | Latest Model ID           | Notes                                                                                                    |
 | --------- | ------------------------- | -------------------------------------------------------------------------------------------------------- |
 | OpenAI    | `gpt-4.1`                 | Use for general tasks                                                                                    |
-| Anthropic | `claude-opus-4.6`         | Most capable; use `claude-sonnet-4.5` for cost-sensitive tasks, `claude-haiku-4.5` for lightweight tasks |
-| Google    | `gemini-3.1-pro-preview`  | Used consistently as internal key and API model ID                                                       |
+| Anthropic | `claude-opus-4.6`         | Most capable; use `claude-sonnet-5.6` for cost-sensitive tasks, `claude-haiku-4.5` for lightweight tasks |
+| Google    | `gemini-3.8-flash`        | Used consistently as internal key and API model ID                                                       |
 | DeepSeek  | `deepseek-reasoner`       | Reasoning model                                                                                          |
 | xAI       | `grok-4-1-fast-reasoning` | Fast reasoning variant                                                                                   |
 

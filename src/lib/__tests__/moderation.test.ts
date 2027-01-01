@@ -42,6 +42,6 @@ describe('moderateIntention', () => {
     const { moderateIntention } = await import('../moderation')
     const result = await moderateIntention('What is my purpose?', 'cosmos')
     expect(result.allowed).toBe(true)
-    expect(result.latencyMs).toBe(0)
+    expect(result.category).toBeUndefined()
   })
 })

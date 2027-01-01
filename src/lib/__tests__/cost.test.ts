@@ -16,8 +16,8 @@ describe('logReadingCost', () => {
       moderationTokens: mockTokenUsage(3000, 200),
       channelingTokens: [
         { model: 'gpt-4.1' as AIModel, tokenUsage: mockTokenUsage(1500, 800) },
-        { model: 'claude-sonnet-4.5' as AIModel, tokenUsage: mockTokenUsage(1500, 800) },
-        { model: 'gemini-3.1-pro-preview' as AIModel, tokenUsage: mockTokenUsage(1500, 800) },
+        { model: 'claude-sonnet-5.6' as AIModel, tokenUsage: mockTokenUsage(1500, 800) },
+        { model: 'gemini-3.8-flash' as AIModel, tokenUsage: mockTokenUsage(1500, 800) },
         { model: 'deepseek-reasoner' as AIModel, tokenUsage: mockTokenUsage(1500, 800) },
         { model: 'grok-4-1-fast-reasoning' as AIModel, tokenUsage: mockTokenUsage(1500, 800) },
       ],
@@ -40,7 +40,7 @@ describe('logReadingCost', () => {
       sessionId: 'test-session',
       channelingTokens: [
         { model: 'gpt-4.1' as AIModel, tokenUsage: undefined },
-        { model: 'claude-sonnet-4.5' as AIModel, tokenUsage: undefined },
+        { model: 'claude-sonnet-5.6' as AIModel, tokenUsage: undefined },
       ],
     })
 
@@ -54,7 +54,7 @@ describe('logReadingCost', () => {
       moderationTokens: mockTokenUsage(3000, 200),
       channelingTokens: [
         { model: 'gpt-4.1' as AIModel, tokenUsage: mockTokenUsage(1500, 800) },
-        { model: 'claude-sonnet-4.5' as AIModel, tokenUsage: undefined },
+        { model: 'claude-sonnet-5.6' as AIModel, tokenUsage: undefined },
       ],
     })
 
